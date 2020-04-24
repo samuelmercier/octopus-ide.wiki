@@ -12,13 +12,28 @@ Open a web browser and go the the url https://samuelmercier.github.io/octopus-id
 
 ## Browsing a simple Hello World
 
-The IDE by default loads a simple demontrator project. Browse it by expanding the "project" and "scripts" nodes, and click on "hello-world.js". Then run the project by right clicking on the "project" node and selecting "Run".
+The IDE by default loads a simple demontrator project. Run it by right clicking on the "project" node and selecting "Run".
 
-You should see a new window opening with an alert message (on firefox AdBlock is known to close the window immediately, so you may want to disable it).
+You should see a new window opening and displaying an alert message (on firefox AdBlock is known to close the window immediately, so you may want to disable it).
 
-The "builtins.js" file contains the semantic material required by the analyzer to compile the project without error. At this stage you may want to try commenting one or two lines (e.g. `@native var alert;`), then save the file (ctrl+s) to trigger a recompilation.
+Browse the source code by expanding the "project" and "scripts" nodes, and click on "hello-world.js". This single line file contains the application.
 
-Remember to revert your changes before proceeding to the next section. Alternatively you can reload the page.
+You may also quickly browse the libraries node. It contains two imported libraries:
+* octopus/builtins contains the semantic material required to analyze the project, as well as a global constant defining a few functions to handle libraries.
+* octopus/testing contains a simple test framework, which we will use shortly. You can already see the syntax to define a library (global object) using the `octopus.define` function.
+
+## Using the console
+
+The console, coupled with the `Error` function/constructor is a powerful debugging tool. To quickly demonstrate this, replace the content of the "hello-world.js" file with the following:
+```
+window.onload=function() {
+	console.log(new Error("Hello World!"));
+};
+```
+
+Then re-run the project. This time the window will stay blank, but if you go back to the IDE and click on the "Console" tab you should see the error message logged, along with its stack trace.
+
+Revert your changes before proceeding to the next section. Alternatively you can simply reload the page.
 
 ## Writing a simple test case
 
@@ -32,18 +47,26 @@ function buildMessage(input) { return "Hello "+input+"!"; }
 
 Then create a new test file by right clicking on the "tests" node and clicking "Create a new test case", type "hello-world-test.js" and click "Create".
 
-Test cases are run by feeding a test function to `Tests.run()`. Paste the following code in your newly created "hello-world-test.js" file:
-
+Test cases are run by feeding a test function to `octopus/testing.run()`. Paste the following code in your newly created "hello-world-test.js" file:
 ```
-Tests.run(function testHelloWorld() {
-    const result=buildMessage("World");
+octopus.resolve("octopus/testing").run(function testBuildMessage() {
+	const result=buildMessage("World");
 
-    if(result!=="Hello World!")
-        throw new Error("expected Hello World!; got"+result);
+	if(result!=="Hello World!")
+		throw new Error("expected Hello World!; got "+result);
 });
 ```
+As you can see we invoke the `run()` function from the `octopus/testing` library, and make an assertion using an `if/throw` construct.
 
 Right click on the "hello-world-test.js" node and click "run".
 You should now see that the status of the test (pass) appeared after the name of the node, and if you expand it, you should see the result of the individual test we just wrote.
 
-smr / 2020-04-20
+To quickly demonstrate a failing test append the following to your `hello-world-test.js` file, then re-run the test:
+```
+octopus.resolve("octopus/testing").run(function testBuildMessage() {
+	throw new Error("this error was expected");
+});
+```
+You should see this time that the test failed, and the error was logged on the console.
+
+smr / 2020-04-24

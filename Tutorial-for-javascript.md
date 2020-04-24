@@ -2,6 +2,8 @@
 
 This tutorial was tested on firefox (74) and chromium (81.0.4044.113). I strongly suggest you use either one to test. Feedbacks for any other browsers are more than welcome.
 
+Please note that plugins (AdBlockers) may interfere, and should be disabled.
+
 # Tutorial
 
 This is a simple tutorial allowing you to quickly walk through the possibilities of octopus-ide for the javascript language. It is **NOT** a javascript tutorial.
@@ -12,7 +14,7 @@ Open a web browser and go the the url https://samuelmercier.github.io/octopus-id
 
 The IDE by default loads a simple demontrator project. Browse it by expanding the "project" and "scripts" nodes, and click on "hello-world.js". Then run the project by right clicking on the "project" node and selecting "Run".
 
-You should see a new window opening with an alert message.
+You should see a new window opening with an alert message (on firefox AdBlock is known to close the window immediately, so you may want to disable it).
 
 The "builtins.js" file contains the semantic material required by the analyzer to compile the project without error. At this stage you may want to try commenting one or two lines (e.g. `@native var alert;`), then save the file (ctrl+s) to trigger a recompilation.
 

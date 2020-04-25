@@ -58,3 +58,11 @@ Must become (with `<expressionIds>` uniquely identifying their corresponding tre
 const a = probe(<expressionId>, 1);
 if(probe(<expressionIdForCondition>, condition)) {}
 ```
+
+## Implementation Details
+
+### Naming consideration
+
+Obviously the `probes` array and `probe` function must be globally available, and we don't want to introduce such common symbols to the global namespace, so we will replace them by `##oct##probes` and `##oct##probe` to make them unlikely but keep them meaningful.
+
+smr / 2020-04-25

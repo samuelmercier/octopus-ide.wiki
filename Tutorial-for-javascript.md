@@ -69,4 +69,49 @@ octopus.resolve("octopus/testing").run(function testBuildMessage() {
 ```
 You should see this time that the test failed, and the error was logged on the console.
 
-smr / 2020-04-24
+## Code coverage
+
+Code coverage can be used to quickly assess which parts of your code are not covered by a test. To quickly demonstrate this, update "hello-world.js" to display a message depending on the time of the day.
+```
+window.onload=function() {
+    alert(buildMessage(new Date(), "World"));
+};
+
+function buildMessage(date, input) {
+    if(date.getHours()<20)
+        return "Hello "+input+"!";
+    else
+        return "Good evening "+input+"!";
+}
+```
+
+And update your test accordingly:
+```
+octopus.resolve("octopus/testing").run(function testBuildMessageDuringDay() {
+	const result=buildMessage(new Date("2000-01-01T19:59:59"), "World");
+
+	if(result!=="Hello World!")
+		throw new Error("expected Hello World!; got "+result);
+});
+```
+Save your file and run the test in coverage mode by right-clicking on the node and selecting "Run Coverage".
+
+Expand the nodes of the newly opened popup to check the coverage of the individual sources. Lines colored in red were not executed, while those colored in green were. Conditions colored in yellow were only partially evaluated (either the true or false branches, but not both).
+
+As expected, only the daily hours (up to 8pm) were tested.
+
+To increase coverage we will create a second test to cover the evening hours. Create a new file so the tests can be run individually. Close the coverage report and return to the main IDE, then right click on the "tests" node and create a new test. Paste the following content:
+```
+octopus.resolve("octopus/testing").run(function testBuildMessageDuringDay() {
+	const result=buildMessage(new Date("2000-01-01T20:00:00"), "World");
+
+	if(result!=="Good evening World!")
+		throw new Error("expected Good evening World!; got "+result);
+});
+```
+
+Then save your file and run all tests by right-clicking on the "tests" node and selecting "Run all coverage tests".
+
+This time the `buildMessage` function is fully covered.
+
+smr / 2020-04-27

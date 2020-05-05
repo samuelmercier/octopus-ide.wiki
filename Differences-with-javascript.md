@@ -14,7 +14,7 @@ return false
 And the following code will be interpreted as a single statement rather than two.
 ```
 return 0
-+1;
+1;
 ```
 
 ## Annotations
